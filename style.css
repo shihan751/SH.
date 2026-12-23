@@ -1,0 +1,496 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #F5F2EC;
+    --dark: #252622;
+    --gray: #85847E;
+    --white: #FFFFFF;
+    --brown: #523111;
+    --black: #000000;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: Arial, "Noto Sans TC", sans-serif;
+}
+
+/* 導覽列 */
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--brown);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* 首頁 */
+.hero {
+    min-height: 650px;
+    height: 85vh;
+    padding: 10% 12%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(245,242,236,1),
+            rgba(245,242,236,0)
+        ),
+        url("https://r2.uploads.tw/2026/12/6mnGRTh6Bc.webp")
+        center/cover;
+
+    position: relative;
+    display: flex;
+    align-items: right;
+}
+
+.eyebrow {
+    color: var(--brown);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 7vw, 95px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: var(--brown);
+    font-style: 思源宋體;
+}
+
+.hero-description {
+    margin-top: 25px;
+    line-height: 2;
+    color: var(--brown);
+    font-size: 14px;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 30px;
+    background: var(--dark);
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: var(--brown);
+    transform: translateY(-3px);
+}
+
+.hero-side {
+    position: absolute;
+    right: 7%;
+    top: 45%;
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--black);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* 區塊共用設定 */
+.section {
+    padding: 120px 12%;
+}
+
+.section-heading {
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.contact h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.section-heading > p:last-child {
+    margin-top: 15px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* 關於我 */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.about-text .small-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--black);
+}
+
+.about-text h3 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    margin: 25px 0;
+    line-height: 1.3;
+}
+
+.about-text p {
+    color: var(--brown);
+    font-size: 14px;
+    line-height: 2.2;
+    margin-bottom: 15px;
+    font-style: Iansui;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--brown);
+    padding-bottom: 8px;
+}
+
+/* 興趣 */
+.interests {
+    background: #EAE6DE;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.interest-card01 {
+    background: url("https://r2.uploads.tw/2026/12/iJmt845q1G.webp")
+        center/cover;
+    padding: 35px 25px;
+    min-height: 200px;
+    transition: 0.3s;
+}
+.interest-card02 {
+    background: url("https://r2.uploads.tw/2026/12/N0yzuirVPR.webp")
+      center/cover;
+    padding: 35px 25px;
+    min-height: 100px;
+    transition: 0.3s;
+}
+.interest-card03 {
+    background: url("https://r2.uploads.tw/2026/12/mCteb3fHL0.webp")
+      center/cover;
+    padding: 35px 25px;
+    min-height: 200px;
+    transition: 0.3s;
+}
+.interest-card04 {
+    background: url("https://r2.uploads.tw/2026/12/5F1dY4vPXR.webp")
+      center/cover;
+    padding: 35px 25px;
+    min-height: 200px;
+    transition: 0.3s;
+}
+
+.interest-card01:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000010;
+}
+.interest-card02:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000010;
+}
+.interest-card03:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000010;
+}
+.interest-card04:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000010;
+}
+
+.interest-card01 span {
+    color: var(--brown);
+    font-size: 11px;
+}
+.interest-card02 span {
+    color: var(--white);
+    font-size: 11px;
+}
+.interest-card03 span {
+    color: var(--white);
+    font-size: 11px;
+}
+.interest-card04 span {
+    color: var(--brown);
+    font-size: 11px;
+}
+
+.interest-card01 h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 30px 0 15px;
+}
+.interest-card02 h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 30px 0 15px;
+    
+}
+.interest-card03 h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 30px 0 15px;
+    color: white;
+}
+.interest-card04 h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    margin: 30px 0 15px;
+    color:#1B2A4A;
+}
+
+.interest-card01 p {
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.interest-card02 p {
+    color: var(--white);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.interest-card03 p {
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.interest-card04 p {
+    color:#FFF9F5;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+
+    .timeline {
+        padding-left: 25px;
+    }
+
+    .timeline-item {
+        gap: 15px;
+        padding-left: 10px;
+    }
+
+    .timeline-item::before {
+        left: -31px;
+    }
+
+    .timeline-year {
+        font-size: 23px;
+        min-width: 30px;
+    }
+
+    .timeline-content h3 {
+        font-size: 20px;
+    }
+}
+
+
+/* 聯絡區域 */
+.contact {
+    padding: 120px 12%;
+    text-align: center;
+    background: #252622;
+    color: white;
+}
+
+.contact .eyebrow {
+    color: #C6AB85;
+}
+
+.contact h2 {
+    font-size: clamp(40px, 6vw, 75px);
+}
+
+.contact > p:not(.eyebrow) {
+    margin-top: 25px;
+    color: #B8B5AD;
+    font-size: 13px;
+}
+
+/* 頁尾 */
+footer {
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    background: var(--dark);
+    color: #B8B5AD;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: var(--bg);
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 15% 8%;
+        min-height: 600px;
+    }
+
+    .hero-side {
+        display: none;
+    }
+
+    .section {
+        padding: 80px 8%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-card img {
+        height: 250px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* 捲動淡入動畫 */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
